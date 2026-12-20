@@ -25,3 +25,15 @@ Open `index.html` in a browser. No build step needed.
 - **Sticky auto-scroll & filtered Next Match (`updatePin`, `startStream`, `jumpToMatch`):**
   `updatePin()` checks if `scrollTop` is within `PIN_PX` (48px) of the bottom and updates `pinned`. When `startStream()` appends 25 new logs, it only scrolls to the bottom if `pinned` was already true. If you scroll up, `updatePin()` flips `pinned` to false and stops auto-scroll right away while showing the Jump to Latest button.
   For search, `applyFilters()` builds `matchIdx` using indices from the already-filtered `filtered[]` array (after level filters are applied), so `jumpToMatch()` simply jumps straight to `scrollTop = matchIdx[currentMatch] * ROW_H - ROW_H * 3`.
+
+## How I built it
+
+1. Built the synthetic log generator (`generator.js`) to seed 50,000 realistic rows at startup and stream 25 new logs per second.
+2. Implemented the virtualized scroller using a fixed 59-node DOM pool and `translateY` positioning so 50,000+ rows scroll without lag.
+3. Added sticky bottom auto-scroll (`PIN_PX` threshold), level filters (`INFO`/`WARN`/`ERROR`/`DEBUG`), keyword + regex search with Prev/Next navigation, and the `ERR/S` canvas sparkline.
+
+## Issues & bugs I ran into
+
+- **DOM node count creeping past 60 on zoom-out:** Calculating pool size dynamically from viewport height risked exceeding 60 `.log-row` nodes when zoomed out. Locked `MAX_ROWS = 59` once at startup so the DOM count stays capped regardless of zoom.
+- **Invalid regex crashing live search:** Typing an incomplete pattern like `[a-` in regex mode threw a `SyntaxError` and broke filtering. Wrapped regex compilation in `try/catch` and surfaced an inline error message instead.
+- **Auto-scroll fighting manual scrolling:** Unconditionally scrolling to bottom on every 25-row tick pulled the user back down while reading older logs; checking `pinned` before appending fixed it cleanly.
