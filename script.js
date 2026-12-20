@@ -229,16 +229,24 @@
     ctx.clearRect(0, 0, W, H);
     const max = Math.max(4, Math.max.apply(null, errHistory));
     const stepX = W / Math.max(1, errHistory.length - 1);
-    ctx.strokeStyle = '#FF4911';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#FF453A';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     for (let i = 0; i < errHistory.length; i++) {
       const x = i * stepX;
-      const y = H - 2 - (errHistory[i] / max) * (H - 4);
+      const y = H - 3 - (errHistory[i] / max) * (H - 6);
       if (i === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, 'rgba(255, 69, 58, 0.28)');
+    grad.addColorStop(1, 'rgba(255, 69, 58, 0.0)');
+    ctx.fillStyle = grad;
+    ctx.fill();
   }
 
   let matchTimer = 0;

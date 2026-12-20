@@ -4,14 +4,14 @@ A virtualized log viewer built with vanilla HTML, CSS, and JS. Loads 50,000 init
 
 Live demo: https://yugkartik007.github.io/sw26-logstream-50k/
 
-![LogStream 50K terminal](assets/terminal-search.png)
+Demo video: [Watch on YouTube](https://youtu.be/ZGx4S3cIfCs)
 
 ## Features
 
 - **Virtual scrolling:** Renders 50,000+ logs smoothly with fixed 24px row heights and a spacer div, never creating more than 59 `.log-row` elements.
-- **Live stream & stats:** Streams 25 logs/sec from `generator.js`, with a Pause/Resume button, Total/Filtered/DOM node counters, and a live `ERR/S` canvas sparkline.
+- **Live stream & telemetry dock:** Streams 25 logs/sec from `generator.js`, with a Pause/Resume button, Light/Dark Liquid Glass shell & toggle, bottom telemetry dock (Total/Filtered/DOM node counters), and an `ERR/S` area-fill sparkline.
 - **Sticky auto-scroll:** Stays pinned to the latest logs at the bottom, pauses immediately when you scroll up, and shows a "Jump to Latest" button.
-- **Filtering & search:** Toggle `INFO`, `WARN`, `ERROR`, and `DEBUG` levels, search by keyword or toggle `.*` for regex search (with invalid-regex error handling), and jump between matches with Prev/Next.
+- **Filtering & search:** Toggle `INFO`, `WARN`, `ERROR`, and `DEBUG` levels, jump to search with `/` or `Cmd+K`, toggle `.*` for regex search (with invalid-regex error handling), and step through matches with Prev/Next.
 
 ## Running locally
 

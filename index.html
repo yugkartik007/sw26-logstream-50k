@@ -6,25 +6,18 @@
   <meta name="color-scheme" content="dark">
   <title>LogStream 50K — Zero-Jank Virtualized Terminal</title>
   <meta name="description" content="Virtualized log inspector: 50,000 logs + 25/sec live stream, hard DOM cap, sticky auto-scroll, filters, jump-to-match.">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#search-input">Skip to log search</a>
 
+  <div class="app-shell">
   <header class="term-bar">
     <div class="term-brand">
       <div class="brand-text">
         <strong>LogStream<span class="hl"> 50K</span></strong>
         <small>Virtualized log inspector</small>
       </div>
-    </div>
-
-    <div class="stats" aria-label="Live statistics">
-      <div class="stat"><small>TOTAL LOGS</small><strong id="stat-total">0</strong></div>
-      <div class="stat"><small>FILTERED</small><strong id="stat-filtered">0</strong></div>
-      <div class="stat"><small>DOM NODES <em>.log-row</em></small><strong id="stat-dom">0</strong></div>
-      <div class="stat"><small>STREAM</small><strong id="stat-stream">25/s</strong></div>
-      <div class="stat spark-stat"><small>ERR/S <em id="stat-err">0</em></small><canvas id="err-spark" width="110" height="22" aria-label="Live error rate sparkline"></canvas></div>
     </div>
 
     <div class="bar-actions">
@@ -73,8 +66,17 @@
 
   <button id="btn-jump" class="jump-btn" type="button" hidden>↓ JUMP TO LATEST</button>
 
+  <footer class="status-bar" aria-label="Live statistics">
+    <div class="stat"><small>TOTAL LOGS</small><strong id="stat-total">0</strong></div>
+    <div class="stat"><small>FILTERED</small><strong id="stat-filtered">0</strong></div>
+    <div class="stat"><small>DOM NODES <em>.log-row</em></small><strong id="stat-dom">0</strong></div>
+    <div class="stat"><small>STREAM</small><strong id="stat-stream">25/s</strong></div>
+    <div class="stat spark-stat"><small>ERR/S <em id="stat-err">0</em></small><canvas id="err-spark" width="240" height="44" aria-label="Live error rate sparkline"></canvas></div>
+  </footer>
+  </div>
+
   <div id="toast-region" class="toasts" role="status" aria-live="polite"></div>
   <script src="generator.js"></script>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
