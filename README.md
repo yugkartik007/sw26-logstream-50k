@@ -14,7 +14,7 @@ index.html · style.css · generator.js · script.js · README.md
 
 ## Live demo
 
-_Deploy link goes here._
+https://yugkartik007.github.io/sw26-logstream-50k/
 
 ## Screenshot
 
