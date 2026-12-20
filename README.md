@@ -7,7 +7,7 @@ Live demo: https://yugkartik007.github.io/sw26-logstream-50k/
 ![Dark mode live stream](screenshots/dark.png)
 ![Light mode Liquid Glass shell](screenshots/light.png)
 
-Demo video: [Watch on YouTube](https://youtu.be/ZGx4S3cIfCs)
+Demo video: [Watch on YouTube](https://youtu.be/bWK7aG5CwTA)
 
 ## Features
 
