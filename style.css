@@ -26,11 +26,8 @@
   --lv-debug: #7C3AED;
   --accent: #0071E3;
 }
-:root[data-theme="light"] .term-brand strong {
-  background: linear-gradient(110deg, #1D1D1F 32%, #0071E3 48%, #5AC8FA 54%, #0071E3 60%, #1D1D1F 76%);
-  background-size: 240% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+:root[data-theme="light"] .term-brand strong { color: #1D1D1F; }
+:root[data-theme="light"] .term-brand strong .hl { color: #0071E3; }
 :root[data-theme="light"] .stat {
   background: rgba(255, 255, 255, 0.75);
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -86,24 +83,18 @@ body {
   flex: 0 0 auto;
   z-index: 15;
 }
-.term-brand { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.brand-text { display: flex; flex-direction: column; gap: 1px; line-height: 1.05; }
-.term-brand .dot {
-  width: 9px; height: 9px; border-radius: 999px; background: var(--lv-error);
-  box-shadow: 0 0 8px var(--lv-error);
-  display: inline-block; flex: 0 0 auto;
-  animation: blink 1.4s steps(2) infinite;
-}
-@keyframes blink { 50% { opacity: .25; } }
+.term-brand { display: flex; align-items: center; flex: 0 0 auto; }
+.brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.08; }
 .term-brand strong {
-  font-family: "New York", "Iowan Old Style", Georgia, serif;
-  font-size: 18px; letter-spacing: -0.02em;
-  background: linear-gradient(110deg, #F5F5F7 32%, #0A84FF 48%, #5AC8FA 54%, #0A84FF 60%, #F5F5F7 76%);
-  background-size: 240% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 20px; font-weight: 700; letter-spacing: -0.025em;
+  color: var(--ink);
 }
-.term-brand strong .hl { color: var(--lv-info); }
-.term-brand small { font-size: 9px; letter-spacing: 1px; color: var(--muted); }
+.term-brand strong .hl { color: var(--accent); font-weight: 600; }
+.term-brand small {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-size: 11.5px; font-weight: 500; letter-spacing: 0; color: var(--muted);
+}
 
 .stats {
   display: flex; gap: 8px; flex: 1 1 auto; flex-wrap: wrap; align-items: stretch;
