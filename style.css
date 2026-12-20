@@ -1,17 +1,17 @@
 :root {
-  --bg: #0C1817;
-  --panel: rgba(16, 33, 31, 0.78);
-  --ink: #F3EEE8;
-  --muted: #8FA8A4;
-  --border: 1px solid rgba(243, 238, 232, 0.14);
-  --shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: #0B0D13;
+  --panel: rgba(24, 27, 36, 0.68);
+  --ink: #F5F5F7;
+  --muted: #98989D;
+  --border: 1px solid rgba(255, 255, 255, 0.14);
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --row-h: 24px;
-  --lv-info: #5EEAD4;
-  --lv-warn: #FBBF24;
-  --lv-error: #FF6845;
-  --lv-debug: #94A3B8;
-  --accent: #17645F;
+  --lv-info: #5AC8FA;
+  --lv-warn: #FFD60A;
+  --lv-error: #FF453A;
+  --lv-debug: #BF5AF2;
+  --accent: #0A84FF;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -54,7 +54,13 @@ body {
   animation: blink 1.4s steps(2) infinite;
 }
 @keyframes blink { 50% { opacity: .25; } }
-.term-brand strong { font-size: 15px; letter-spacing: 1px; }
+.term-brand strong {
+  font-family: "New York", "Iowan Old Style", Georgia, serif;
+  font-size: 18px; letter-spacing: -0.02em;
+  background: linear-gradient(110deg, #F5F5F7 32%, #0A84FF 48%, #5AC8FA 54%, #0A84FF 60%, #F5F5F7 76%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
 .term-brand strong .hl { color: var(--lv-info); }
 .term-brand small { font-size: 9px; letter-spacing: 1px; color: var(--muted); }
 
