@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>LogStream 50K — Zero-Jank Virtualized Terminal</title>
   <meta name="description" content="Virtualized log inspector: 50,000 logs + 25/sec live stream, hard DOM cap, sticky auto-scroll, filters, jump-to-match.">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#search-input">Skip to log search</a>
@@ -14,8 +14,10 @@
   <header class="term-bar">
     <div class="term-brand">
       <span class="dot" aria-hidden="true"></span>
-      <strong>LOGSTREAM<span class="hl">_50K</span></strong>
-      <small>VIRTUALIZED LOG INSPECTOR</small>
+      <div class="brand-text">
+        <strong>LOGSTREAM<span class="hl">_50K</span></strong>
+        <small>VIRTUALIZED LOG INSPECTOR</small>
+      </div>
     </div>
 
     <div class="stats" aria-label="Live statistics">
@@ -26,16 +28,18 @@
       <div class="stat spark-stat"><small>ERR/S <em id="stat-err">0</em></small><canvas id="err-spark" width="110" height="22" aria-label="Live error rate sparkline"></canvas></div>
     </div>
 
-    <button id="theme-toggle" class="glass-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle dark mode">
-      <span class="gs-thumb" aria-hidden="true"></span>
-      <span class="gs-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </span>
-      <span class="gs-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </span>
-    </button>
-    <button id="btn-stream" class="btn" type="button" aria-pressed="true">⏸ PAUSE STREAM</button>
+    <div class="bar-actions">
+      <button id="theme-toggle" class="glass-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle dark mode">
+        <span class="gs-thumb" aria-hidden="true"></span>
+        <span class="gs-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+        <span class="gs-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
+      </button>
+      <button id="btn-stream" class="btn" type="button" aria-pressed="true">⏸ PAUSE STREAM</button>
+    </div>
   </header>
 
   <div class="toolbar" role="search" aria-label="Filter logs">
