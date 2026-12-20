@@ -38,7 +38,9 @@
   const els = {
     total: $('stat-total'), filtered: $('stat-filtered'), dom: $('stat-dom'),
     stream: $('stat-stream'), btnStream: $('btn-stream'),
+    statErr: $('stat-err'), errSpark: $('err-spark'),
     levels: $('level-filters'), search: $('search-input'),
+    btnRegex: $('btn-regex'), regexErr: $('regex-err'),
     matchCount: $('match-count'), prev: $('btn-match-prev'), next: $('btn-match-next'),
     filterStatus: $('filter-status'),
     viewport: $('viewport'), spacer: $('spacer'), rowLayer: $('row-layer'),
@@ -52,6 +54,11 @@
   let matchIdx = [];        // indices INTO `filtered` whose text contains keyword
   let currentMatch = -1;
   let keyword = '';
+  let regexMode = false;
+  let compiledRegex = null;
+  let regexInvalid = false;
+  const SPARK_LEN = 40;
+  const errHistory = new Array(SPARK_LEN).fill(0);
   let pinned = true;
   let streamPaused = false;
   let streamTick = 0;
@@ -82,24 +89,49 @@
     }
   }
 
+  function compileSearch() {
+    compiledRegex = null;
+    regexInvalid = false;
+    if (regexMode && keyword) {
+      try {
+        compiledRegex = new RegExp(keyword, 'i');
+      } catch (err) {
+        regexInvalid = true;
+      }
+    }
+    if (els.regexErr) els.regexErr.hidden = !regexInvalid;
+  }
+
+  function findMatchSpan(log) {
+    if (!keyword) return null;
+    if (regexMode) {
+      if (regexInvalid || !compiledRegex) return null;
+      const m = compiledRegex.exec(log.text);
+      return m && m[0].length ? { start: m.index, len: m[0].length } : (m ? { start: m.index, len: 0 } : null);
+    }
+    const pos = log._low.indexOf(keyword.toLowerCase());
+    return pos >= 0 ? { start: pos, len: keyword.length } : null;
+  }
+
+  function matchesQuery(log) {
+    if (!keyword) return true;
+    if (regexMode) return !regexInvalid && !!compiledRegex && compiledRegex.test(log.text);
+    return log._low.indexOf(keyword.toLowerCase()) !== -1;
+  }
+
   function fillRow(slot, log) {
     const lvl = log.level;
     slot.el.className = 'log-row lv-' + lvl.toLowerCase();
     slot.t.textContent = log.time;
     slot.b.textContent = lvl;
     slot.s.textContent = log.service;
-    const k = keyword;
-    if (k) {
-      const pos = log._low.indexOf(k.toLowerCase());
-      if (pos >= 0) {
-        const pre = document.createTextNode(log.text.slice(0, pos));
-        const mark = document.createElement('mark');
-        mark.textContent = log.text.slice(pos, pos + k.length);
-        const post = document.createTextNode(log.text.slice(pos + k.length));
-        slot.m.replaceChildren(pre, mark, post);
-      } else {
-        slot.m.replaceChildren(document.createTextNode(log.text));
-      }
+    const span = findMatchSpan(log);
+    if (span && span.len > 0) {
+      const pre = document.createTextNode(log.text.slice(0, span.start));
+      const mark = document.createElement('mark');
+      mark.textContent = log.text.slice(span.start, span.start + span.len);
+      const post = document.createTextNode(log.text.slice(span.start + span.len));
+      slot.m.replaceChildren(pre, mark, post);
     } else {
       slot.m.replaceChildren(document.createTextNode(log.text));
     }
@@ -150,16 +182,15 @@
 
   /* ---- filtering + search ------------------------------------------ */
   function applyFilters() {
-    const k = keyword;
-    const lower = k ? k.toLowerCase() : '';
+    compileSearch();
     filtered = [];
     matchIdx = [];
     for (let i = 0; i < logs.length; i++) {
       const l = logs[i];
       if (!levels.has(l.level)) continue;
-      if (lower && l._low.indexOf(lower) === -1) continue;
+      if (keyword && !matchesQuery(l)) continue;
       filtered.push(l);
-      if (lower) matchIdx.push(filtered.length - 1);
+      if (keyword && !regexInvalid) matchIdx.push(filtered.length - 1);
     }
     currentMatch = matchIdx.length ? 0 : -1;
     els.filtered.textContent = fmtNum(filtered.length);
@@ -191,13 +222,18 @@
     streamTick = setInterval(function () {
       if (streamPaused) return;
       const wasPinned = pinned;
+      let errCount = 0;
       for (let i = 0; i < STREAM_BPS; i++) {
         const l = withLow(window.LogGenerator.next());
         logs.push(l);
+        if (l.level === 'ERROR') errCount += 1;
         // append to filtered live if it passes current filters (keeps counts fresh)
-        const k = keyword.toLowerCase();
-        if (levels.has(l.level) && (!k || l._low.indexOf(k) !== -1)) filtered.push(l);
+        if (levels.has(l.level) && matchesQuery(l)) filtered.push(l);
       }
+      errHistory.push(errCount);
+      if (errHistory.length > SPARK_LEN) errHistory.shift();
+      if (els.statErr) els.statErr.textContent = String(errCount);
+      drawSparkline();
       els.total.textContent = fmtNum(logs.length);
       els.filtered.textContent = fmtNum(filtered.length);
       // keep the tail visible only if the user is pinned to the bottom
@@ -210,13 +246,34 @@
     }, 1000);
   }
 
+  function drawSparkline() {
+    const c = els.errSpark;
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    const W = c.width, H = c.height;
+    ctx.clearRect(0, 0, W, H);
+    const max = Math.max(4, Math.max.apply(null, errHistory));
+    const stepX = W / Math.max(1, errHistory.length - 1);
+    ctx.strokeStyle = '#FF4911';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let i = 0; i < errHistory.length; i++) {
+      const x = i * stepX;
+      const y = H - 2 - (errHistory[i] / max) * (H - 4);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
   let matchTimer = 0;
   function debouncedRebuildMatches() {
     clearTimeout(matchTimer);
     matchTimer = setTimeout(function () {
-      const lower = keyword.toLowerCase();
+      if (regexInvalid) { matchIdx = []; els.matchCount.textContent = '0 MATCHES'; return; }
       matchIdx = [];
-      for (let i = 0; i < filtered.length; i++) if (filtered[i]._low.indexOf(lower) !== -1) matchIdx.push(i);
+      for (let i = 0; i < filtered.length; i++) if (matchesQuery(filtered[i])) matchIdx.push(i);
       els.matchCount.textContent = fmtNum(matchIdx.length) + ' MATCH' + (matchIdx.length === 1 ? '' : 'ES');
     }, 600);
   }
@@ -271,6 +328,17 @@
     els.search.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter') { keyword = els.search.value.trim(); applyFilters(); jumpToMatch(1); }
     });
+    if (els.btnRegex) {
+      els.btnRegex.addEventListener('click', function () {
+        regexMode = !regexMode;
+        els.btnRegex.setAttribute('aria-pressed', String(regexMode));
+        els.search.placeholder = regexMode
+          ? 'Regex search… (e.g. 504|timeout, db-\\d+)'
+          : 'Keyword search… (e.g. 504, timeout, orders)';
+        keyword = els.search.value.trim();
+        applyFilters();
+      });
+    }
 
     els.levels.addEventListener('change', function (ev) {
       if (!ev.target.dataset.level) return;

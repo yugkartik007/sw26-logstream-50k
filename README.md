@@ -32,6 +32,8 @@ https://yugkartik007.github.io/sw26-logstream-50k/
 - ✅ Filter by level (INFO / WARN / ERROR / DEBUG) against historical **and** incoming logs
 - ✅ Live keyword search with match count + highlighted matches
 - ✅ **Next Match / Previous Match** that scroll the virtual viewport directly to the target row
+- ✅ **(Optional) Regex Search (`.*` toggle)** with safe `try/catch` validation and inline `INVALID REGEX` alert (zero console errors)
+- ✅ **(Optional) Live Canvas Error-Rate Sparkline (`ERR/S`)** tracking errors/sec over the last 40 seconds
 
 **Also:** XSS-safe rendering (only `textContent` / `mark` nodes — no `innerHTML` with log content), `will-change: transform`, fixed 24px row height for predictable scroll math, zoom-safe cap.
 

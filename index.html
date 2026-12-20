@@ -37,6 +37,7 @@
       <div class="stat"><small>FILTERED</small><strong id="stat-filtered">0</strong></div>
       <div class="stat"><small>DOM NODES <em>.log-row</em></small><strong id="stat-dom">0</strong></div>
       <div class="stat"><small>STREAM</small><strong id="stat-stream">25/s</strong></div>
+      <div class="stat spark-stat"><small>ERR/S <em id="stat-err">0</em></small><canvas id="err-spark" width="110" height="22" aria-label="Live error rate sparkline"></canvas></div>
     </div>
 
     <button id="btn-stream" class="btn" type="button" aria-pressed="true">⏸ PAUSE STREAM</button>
@@ -54,6 +55,8 @@
     <input id="search-input" class="search" type="search"
            placeholder="Keyword search… (e.g. 504, timeout, orders)"
            aria-label="Search logs by keyword">
+    <button id="btn-regex" class="btn ghost regex-btn" type="button" aria-pressed="false" title="Toggle Regular Expression search">.*</button>
+    <span id="regex-err" class="regex-err" role="alert" hidden>INVALID REGEX</span>
 
     <div class="match-nav" aria-live="polite">
       <button id="btn-match-prev" class="btn ghost" type="button" disabled>▲ PREV</button>
