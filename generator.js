@@ -1,10 +1,3 @@
-/* ============================================================================
-   LOGSTREAM 50K :: generator.js  —  the "provided starter" log stream
-   Exposes window.LogGenerator, which the terminal app (script.js) consumes:
-     - LogGenerator.seed(count): 50,000 historical log lines
-     - LogGenerator.next():      one fresh log line (call at 25/sec)
-   Pure vanilla, deterministic-ish, zero dependencies.
-============================================================================= */
 (function () {
   'use strict';
 

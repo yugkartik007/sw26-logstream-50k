@@ -1,18 +1,4 @@
 <!doctype html>
-<!-- ============================================================================
-  TASK_04 — LOGSTREAM_50K.JS :: LogStream 50K (Lite) — Zero-Jank Virtualized Terminal
-  Script Wars 2026 · Pure Vanilla HTML / CSS / JS · No React, no virtual libs
-
-  CHECKPOINT MAP (judging anchors)
-  CP1 (100) 50k initial logs + 25 logs/sec stream, HARD CAP
-        document.querySelectorAll('.log-row').length <= 60 (enforced by
-        MAX_RENDERED = 59), Pause/Resume, live stats (Total / Filtered / DOM)
-        (code: virtualizer render(), stream tick, stats bar)
-  CP2 (100) Sticky auto-scroll with "Jump to Latest", level filtering
-        (INFO/WARN/ERROR/DEBUG), keyword search w/ highlighted matches +
-        Next/Previous Match scrolling the virtual viewport directly
-        (code: stickyScroll, applyFilters(), jumpToMatch())
-============================================================================= -->
 <html lang="en">
 <head>
   <meta charset="utf-8">

@@ -1,33 +1,7 @@
-/* ============================================================================
-   LOGSTREAM 50K :: script.js — zero-jank virtualized terminal
-
-   ARCHITECTURE (README Q1)
-   - A FIXED POOL of MAX_ROWS (=59) .log-row nodes is created ONCE. Because the
-     pool is constant, `document.querySelectorAll('.log-row').length` is 59 at ALL
-     times — even if you zoom the viewport out and it could "need" more rows —
-     so the <=60 hard cap can never be exceeded. (Zoom-out only clips the bottom
-     of a very tall viewport; it never allocates more nodes.)
-   - Rendering = position the pool via transform translateY + fill content with
-     textContent (or safe DOM marks for keyword highlights). We REUSE the fixed
-     pool; we do NOT create/destroy rows on scroll.
-   - The scrollable height comes from a full-height #spacer (filtered.length *
-     ROW_H). Only the visible slice is positioned over it.
-
-   STICKY SCROLL (README Q2)
-   - A `pinned` flag = "within PIN_PX of the bottom". On every scroll we recompute
-     it. Streaming only force-scrolls when pinned, so a user who has scrolled up
-     is never yanked back — and the "Jump to Latest" button appears the moment
-     they scroll up. That is how the app tells *your* scroll-up from *its own*
-     auto-scroll: the auto path sets scrollTop programmatically and pins stays
-     true; the user path is a user-originated scroll event that drops pin.
-   - "Next Match" scrolls to filtered[matchIndex] * ROW_H because matchIndices are
-     computed against the CURRENT filtered (level-filtered) array, so an active
-     level filter is already accounted for.
-============================================================================= */
 'use strict';
 
 (function () {
-  /* ---- config -------------------------------------------------------- */
+  // config
   const ROW_H = 24;          // fixed px row height (predictable scroll math)
   const MAX_ROWS = 59;       // pool size — the hard cap on .log-row nodes
   const OVERSCAN = 5;       // rows rendered above/below the viewport
@@ -47,7 +21,7 @@
     empty: $('empty-state'), jump: $('btn-jump'), toasts: $('toast-region'),
   };
 
-  /* ---- data ---------------------------------------------------------- */
+  // data
   const levels = new Set(['INFO', 'WARN', 'ERROR', 'DEBUG']);
   let logs = [];            // every log ever seen (initial + streamed)
   let filtered = [];        // logs passing the CURRENT level+keyword filters
@@ -65,7 +39,7 @@
 
   function withLow(l) { l._low = l.text.toLowerCase(); return l; }
 
-  /* ---- fixed pool of rows ------------------------------------------ */
+  // fixed pool of rows
   const pool = [];
   function buildPool() {
     const frag = document.createDocumentFragment();
@@ -137,7 +111,7 @@
     }
   }
 
-  /* ---- virtualization ------------------------------------------------ */
+  // virtualization
   let renderQueued = false;
   function scheduleRender() {
     if (renderQueued) return;
@@ -180,7 +154,7 @@
     els.jump.hidden = pinned;
   }
 
-  /* ---- filtering + search ------------------------------------------ */
+  // filtering + search
   function applyFilters() {
     compileSearch();
     filtered = [];
@@ -217,7 +191,7 @@
     toast('MATCH ' + (currentMatch + 1) + '/' + matchIdx.length + ' · row ' + fmtNum(m + 1));
   }
 
-  /* ---- streaming ---------------------------------------------------- */
+  // streaming
   function startStream() {
     streamTick = setInterval(function () {
       if (streamPaused) return;
@@ -278,7 +252,7 @@
     }, 600);
   }
 
-  /* ---- helpers ------------------------------------------------------ */
+  // helpers
   function fmtNum(n) { return n.toLocaleString('en-IN'); }
   function toast(msg) {
     const t = document.createElement('div');
@@ -288,7 +262,7 @@
     setTimeout(() => { if (t.parentNode) t.remove(); }, 2200);
   }
 
-  /* ---- boot --------------------------------------------------------- */
+  // boot
   function boot() {
     buildPool();
 
