@@ -337,6 +337,27 @@
     });
 
     window.addEventListener('resize', scheduleRender);
+
+    // Light / Dark glass toggle + quick search shortcut (/)
+    const themeBtn = $('theme-toggle');
+    function applyTheme(light) {
+      document.documentElement.dataset.theme = light ? 'light' : '';
+      if (themeBtn) themeBtn.setAttribute('aria-checked', String(!light));
+      try { localStorage.setItem('logstream.theme.v1', light ? 'light' : 'dark'); } catch (e) {}
+    }
+    try { if (localStorage.getItem('logstream.theme.v1') === 'light') applyTheme(true); } catch (e) {}
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        applyTheme(document.documentElement.dataset.theme !== 'light');
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if ((ev.key === '/' || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) &&
+          document.activeElement !== els.search) {
+        ev.preventDefault();
+        els.search.focus();
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
